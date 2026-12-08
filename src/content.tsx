@@ -183,6 +183,23 @@ export const TIMELINE = [
   },
 ]
 
+// Extra details for the visual beside the timeline (keyed by timeline title).
+// `stack` = what each stage added to the toolbox — edit freely, it's my best reading of the résumé.
+const PATH_EXTRAS: Record<string, { year: number; short: string; camp: string; hash: string; commit: string; stack: string[] }> = {
+  '+2 Computer Science (Management)': { year: 2018, short: 'Modern College', camp: 'Base camp', hash: '7f20e13', commit: 'init: +2 computer science', stack: ['HTML', 'CSS', 'Web design'] },
+  'Bachelor of Information Management': { year: 2020, short: 'Orchid College', camp: 'Camp I', hash: 'a0d4b61', commit: 'feat: BIM @ Orchid International', stack: ['Java', 'PHP', 'MySQL', 'Python', 'Django'] },
+  'Django Backend Intern': { year: 2024, short: 'Goodwish', camp: 'Camp II', hash: '3e7f9c2', commit: 'feat: first prod code, Django intern', stack: ['REST APIs', 'Git', 'RBAC'] },
+  'Backend / Full-Stack Developer': { year: 2025, short: 'Goodwish', camp: 'Camp III', hash: '51b2d08', commit: 'feat: full-stack dev @ Goodwish', stack: ['React', 'Tailwind', 'FastAPI', 'S3 / R2'] },
+  'Jr. Backend Developer': { year: 2026, short: 'Vrit', camp: 'Camp IV', hash: '9c1e4a7', commit: 'feat: join Vrit Technologies', stack: ['DRF', 'Docker', 'CI/CD'] },
+}
+
+/** The timeline as stages, oldest first. */
+export const STAGES = TIMELINE.flatMap((g) => g.items)
+  .reverse()
+  .map((it) => ({ when: it.when, title: it.title, org: it.where[0].t, ...PATH_EXTRAS[it.title] }))
+
+export type Stage = (typeof STAGES)[number]
+
 export const VIDEOS = {
   particleWave: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_135039_b04d00db-6ee2-4e2a-a7f5-b2dfd3d24fd2.mp4',
   eclipseRing: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_005636_b3cfb8b5-d8a7-4627-b543-4194e24ab5b7.mp4',

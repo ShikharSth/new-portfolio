@@ -1,6 +1,9 @@
-import { Fragment, useEffect, useRef } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { TIMELINE } from '../content'
+import { pathViz } from '../lib/bg'
 import { RM, clamp, onFrame, setVar } from '../lib/scroll'
+import { PathSwitcher, PathVisual } from './timeline'
+import { LAST, pathProgress } from './timeline/progress'
 import { useInView } from '../lib/hooks'
 import Reveal from './Reveal'
 
@@ -32,18 +35,39 @@ function TimelineItem({ item }: { item: Item }) {
 export default function Path() {
   const photo = useRef<HTMLElement>(null)
   const tl = useRef<HTMLDivElement>(null)
+  const viz = pathViz.use()
+  const [ai, setAi] = useState(LAST)
+  const aiRef = useRef(LAST)
 
-  // photo un-crops and gains colour; the timeline line draws down
+  // panel draws/reveals in (--r); the timeline line draws down (--t);
+  // and we track which entry sits on the reading line so the panel can follow along
   useEffect(
     () =>
       onFrame((vh) => {
         if (photo.current) {
           const r = photo.current.getBoundingClientRect()
-          setVar(photo.current, '--r', RM ? 1 : clamp((vh - r.top) / (vh * 0.9)))
+          pathProgress.r = RM ? 1 : clamp((vh - r.top) / (vh * 0.72))
+          setVar(photo.current, '--r', pathProgress.r)
         }
         if (tl.current) {
           const r = tl.current.getBoundingClientRect()
           setVar(tl.current, '--t', RM ? 1 : clamp((vh * 0.6 - r.top) / r.height))
+
+          const items = tl.current.querySelectorAll<HTMLElement>('.tl-item')
+          const y0 = vh * 0.45
+          let d = 0
+          for (let i = 0; i < items.length; i++) {
+            const top = items[i].getBoundingClientRect().top
+            if (top > y0) break
+            const next = items[i + 1]?.getBoundingClientRect().top
+            d = next === undefined ? i : i + clamp((y0 - top) / (next - top))
+          }
+          pathProgress.a = LAST - d
+          const rounded = Math.round(pathProgress.a)
+          if (rounded !== aiRef.current) {
+            aiRef.current = rounded
+            setAi(rounded)
+          }
         }
       }),
     [],
@@ -60,20 +84,16 @@ export default function Path() {
         </div>
 
         <div className="grid grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] items-start gap-[clamp(32px,6vw,110px)] max-md:grid-cols-1">
-          <figure ref={photo} className="photo sticky top-[100px] m-0 aspect-[1100/1273] overflow-hidden rounded-[28px] bg-[#1a1a19] max-md:relative max-md:top-0 max-md:max-w-[520px]">
-            <img
-              src="/assets/shikhar-jacket.webp"
-              width={1100}
-              height={1273}
-              loading="lazy"
-              alt="Shikhar in a patched denim jacket and sunglasses, holding a railing on a misty hillside"
-              className="size-full object-cover"
-            />
-            <figcaption className="absolute inset-x-[18px] bottom-4 flex justify-between font-mono text-[10.5px] tracking-[.14em] text-white/75 uppercase [text-shadow:0_1px_10px_rgba(0,0,0,.5)]">
-              <span>Nepal</span>
-              <span>Shikhar Shrestha</span>
-            </figcaption>
-          </figure>
+          <div className="sticky top-[88px] max-md:relative max-md:top-0 max-md:max-w-[520px]">
+            <PathSwitcher />
+            <figure
+              ref={photo}
+              data-viz={viz}
+              className="viz relative m-0 aspect-[1100/1273] overflow-hidden rounded-[28px] bg-card shadow-[inset_0_0_0_1px_var(--line)] data-[viz=photo]:bg-[#1a1a19] data-[viz=photo]:shadow-none"
+            >
+              <PathVisual key={viz} id={viz} ai={ai} />
+            </figure>
+          </div>
 
           <div ref={tl} className="relative pl-[34px] before:absolute before:top-1.5 before:bottom-0 before:left-0 before:w-px before:bg-[var(--line)] max-md:pl-[26px]">
             <span aria-hidden="true" className="tl-bar absolute top-1.5 bottom-0 left-0 w-px bg-bone" />

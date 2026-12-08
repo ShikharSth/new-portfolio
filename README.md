@@ -34,6 +34,25 @@ Once you've chosen:
 2. Change the default in `src/lib/bg.ts`.
 3. Optionally delete the other files in `src/components/bg/`.
 
+## Timeline visuals (temporary switcher)
+
+Next to Experience & Education there's a second switcher with six options. Pick one above the panel, or open a link like `/?path=climb`. Every option except the photo follows the timeline entry you're reading.
+
+| id | What it is | File |
+| --- | --- | --- |
+| `photo` | The original denim-jacket photo | `src/components/timeline/Photo.tsx` |
+| `climb` | Career as a mountain ascent, one camp per stage | `src/components/timeline/Climb.tsx` |
+| `gitlog` | Career as `git log` plus `git show` for the entry you're reading | `src/components/timeline/GitLog.tsx` |
+| `year` | Outlined year that rolls like an odometer | `src/components/timeline/YearRoll.tsx` |
+| `route` | Metro-style line from Bhaktapur to Vrit (schematic) | `src/components/timeline/RouteMap.tsx` |
+| `stack` | Tools piling up layer by layer | `src/components/timeline/StackGrow.tsx` |
+
+The per-stage details (year, camp name, commit message, tools added) live in `PATH_EXTRAS` in `src/content.tsx`.
+
+Once you've chosen:
+1. Remove `<PathSwitcher />` from `src/components/Path.tsx`.
+2. Set the default in `src/lib/bg.ts` (`pathViz`).
+
 ### Photo credits
 - Machhapuchhre: Bijay Chaurasia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Machhapuchhre_or_Fishtail_Mountain_6,993_m_(22,943_ft)-_IMG_5246.jpg).
 - Kathmandu at night: Sarojnepal786, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:View_of_Kathmandu_from_Singletree.jpg).
@@ -50,4 +69,5 @@ git reset --hard photo-mountains               # real photo mountains, solid nam
 git reset --hard outline-name                  # real photo mountains, outlined name
 git reset --hard bg-switcher                   # inverted outline + all 6 backgrounds with switcher
 git reset --hard vrit-resume                   # + new résumé and Vrit Technologies experience
+git reset --hard timeline-visuals              # + 5 timeline visuals with switcher (photo kept)
 ```

@@ -204,12 +204,25 @@
 
 /* ───────── PATH: photo reveal + timeline ───────── */
 @layer components {
-  .photo { --r: 0; }
-  .photo img {
+  .viz { --r: 0; container-type: inline-size; }
+  .viz .photo-img {
     transform: scale(calc(1.18 - var(--r) * .18));
     filter: grayscale(calc(1 - var(--r)));
     clip-path: inset(calc((1 - var(--r)) * 22%) calc((1 - var(--r)) * 10%) 0 calc((1 - var(--r)) * 10%) round 28px);
   }
+  /* timeline visuals: draw-on + staggered entrance from --r, fresh fade when the switcher swaps */
+  .viz > * { animation: bg-in .6s var(--ease-std) both; }
+  .viz .draw { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--r)); }
+  .viz .fade-late { opacity: clamp(0, calc(var(--r) * 3 - 2), 1); }
+  .viz .pop { opacity: clamp(0, calc(var(--r) * 6 - var(--i) * .9 - .4), 1); }
+  .viz .type-line { clip-path: inset(-2px calc((1 - clamp(0, calc(var(--r) * 7 - var(--i) - .3), 1)) * 100%) -2px -8px); }
+  .svg-mono { font-family: var(--font-mono); font-size: 9px; letter-spacing: .14em; }
+  .svg-serif { font-family: var(--font-serif); font-style: italic; font-weight: 300; font-size: 14px; }
+  .svg-pulse { transform-box: fill-box; transform-origin: center; animation: svg-pulse 2.4s var(--ease-out-expo) infinite; }
+  .caret { display: inline-block; width: .6em; height: 1.1em; vertical-align: -.2em; background: rgb(236 235 230 / .7); animation: caret 1.1s steps(1) infinite; }
+  .year-digits { color: transparent; -webkit-text-stroke: clamp(1.2px, .45cqw, 2.2px) var(--color-bone); font-variation-settings: "wdth" 112; }
+  .layer { opacity: 0; transform: translateY(-16px); transition: opacity .45s var(--ease-std), transform .6s var(--ease-out-expo); }
+  .layer[data-on] { opacity: 1; transform: none; }
   .tl-bar { transform-origin: 0 0; transform: scaleY(var(--t, 0)); }
   .tl-item::before { content: ""; position: absolute; left: -38px; top: 36px; width: 9px; height: 9px; border-radius: 50%; background: var(--color-ink); box-shadow: inset 0 0 0 1px rgb(236 235 230 / .6); }
   .tl-item.in::before { background: var(--color-bone); box-shadow: none; transition: background .4s .3s; }
@@ -234,6 +247,8 @@
 @keyframes rise { to { clip-path: inset(-10% -40% -10% -40%); transform: none; } }
 @keyframes fadeup { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes slot { 0% { opacity: 0; filter: blur(8px); transform: translateY(.35em); } 100% { opacity: 1; filter: none; transform: none; } }
+@keyframes svg-pulse { from { transform: scale(1); opacity: .55; } to { transform: scale(3.4); opacity: 0; } }
+@keyframes caret { 50% { opacity: 0; } }
 @keyframes bg-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes city-drift { from { translate: -1.5% 0; scale: 1.04; } to { translate: 1.5% -1%; scale: 1.08; } }
 @keyframes mtn-in { to { transform: none; opacity: 1; } }
