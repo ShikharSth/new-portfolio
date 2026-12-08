@@ -58,6 +58,8 @@ export default function Hero() {
         </h1>
 
         <Mountains part="near" />
+        {/* keeps the small copy at the bottom readable over the slopes */}
+        <div className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 z-3 h-[42%] bg-linear-to-t from-ink/75 via-ink/30 to-transparent" aria-hidden="true" />
 
         <div className="hero-fade absolute bottom-[clamp(36px,6vh,64px)] left-(--gut) z-4 max-w-[400px] max-md:right-(--gut) max-md:bottom-[110px] max-md:max-w-none">
           <div className="label pre-fade mb-[18px] flex items-center gap-2.5 before:h-px before:w-7 before:bg-bone/60" style={{ '--d': '.95s' } as CSSProperties}>

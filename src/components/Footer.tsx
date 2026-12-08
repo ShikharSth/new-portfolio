@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
+import { PHOTO_CREDIT } from '../content'
 import { useNepalTime } from '../lib/hooks'
 import { RM, clamp, fitText, onFrame, scrollToTarget, setVar } from '../lib/scroll'
 
@@ -33,6 +34,17 @@ export default function Footer() {
           <span className="font-mono text-[11.5px] tracking-[.12em] tabular-nums">{time}</span>
           <a href="#top" onClick={(e) => { e.preventDefault(); scrollToTarget('#top') }} className="hover:text-bone">Back to top ↑</a>
         </div>
+        <p className="mt-4 mb-0 font-mono text-[10.5px] tracking-[.06em] text-bone/35">
+          Hero photo:{' '}
+          <a href={PHOTO_CREDIT.url} target="_blank" rel="noopener" className="underline decoration-bone/20 underline-offset-2 hover:text-bone/70">
+            Machhapuchhre
+          </a>{' '}
+          by {PHOTO_CREDIT.author},{' '}
+          <a href={PHOTO_CREDIT.licenseUrl} target="_blank" rel="noopener" className="underline decoration-bone/20 underline-offset-2 hover:text-bone/70">
+            {PHOTO_CREDIT.license}
+          </a>
+          , cut out and toned.
+        </p>
       </div>
       <p ref={wm} aria-hidden="true" className="foot-wm mt-[clamp(20px,4vw,40px)] mb-0 text-center text-[20vw] leading-[.74] font-extrabold tracking-[-.05em] whitespace-nowrap text-transparent select-none">
         SHRESTHA

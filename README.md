@@ -18,10 +18,19 @@ npm run preview   # serve the build
 
 ## Hero mountains
 
-The hero background is a procedural Himalayan range: `src/lib/ridge.ts` draws the ridgelines and `src/components/Mountains.tsx` sets each layer's colour, peaks and scroll speed (`k`). Far ranges sit behind the name, near ranges climb over it as you scroll.
+The hero background is a real photo of Machhapuchhre (Fishtail), Annapurna, Nepal, cut into two layers and toned to the site's monochrome:
 
-To go back to the version without mountains:
+- `public/assets/machapuchare(-sm).webp`: the snow massif with the sky removed. It sits behind the name and drifts slowly.
+- `public/assets/valley(-sm).webp`: the foreground valley slopes, fading into ink. They climb over the name as you scroll.
+
+`src/components/Mountains.tsx` sets how far each layer moves (`k`).
+
+Photo by Bijay Chaurasia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Machhapuchhre_or_Fishtail_Mountain_6,993_m_(22,943_ft)-_IMG_5246.jpg). The cut-out, toned versions in this repo are shared under the same licence. Keep the footer credit if you keep the photo.
+
+Checkpoints (git tags):
 
 ```bash
-git reset --hard checkpoint-before-mountains
+git reset --hard checkpoint-before-mountains   # no mountains
+git reset --hard with-mountains                # drawn (vector) mountains
+git reset --hard photo-mountains               # real photo mountains
 ```
