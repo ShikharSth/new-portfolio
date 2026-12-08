@@ -5,7 +5,7 @@ export const LINKS = {
   github: 'https://github.com/ShikharSth',
   linkedin: 'https://www.linkedin.com/in/shikhar1-shrestha/',
   instagram: 'https://www.instagram.com/shikhar_sth/',
-  resume: '/assets/shikhar-shrestha-resume.pdf',
+  resume: '/assets/resume_shikhar_new.pdf',
 }
 
 /** Web3Forms public access key (same one the previous portfolio used). */
@@ -29,7 +29,7 @@ export const STATEMENT: { t: string; em?: boolean }[] = [
 ]
 
 export const FACTS = [
-  { k: 'Most recently', v: 'Backend / Full-Stack Developer', s: 'at Goodwish Engineering' },
+  { k: 'Currently', v: 'Jr. Backend Developer', s: 'at Vrit Technologies' },
   { k: 'Speaks fluently', v: 'Python, Django, FastAPI', s: 'and enough React to finish the job' },
   { k: 'Studied', v: 'Bachelor of Information Management', s: 'Tribhuvan University' },
 ]
@@ -144,6 +144,12 @@ export const TIMELINE = [
   {
     group: 'Experience',
     items: [
+      {
+        when: 'Jun 2026 — Present',
+        title: 'Jr. Backend Developer',
+        where: [{ t: 'Vrit Technologies Pvt. Ltd.', href: 'https://www.vrittechnologies.com' }],
+        desc: 'Building backend features and REST APIs with Django and DRF for production apps: databases, auth and permissions, and the business logic in between. Shipped through Git, Docker and CI/CD, side by side with the frontend team.',
+      },
       {
         when: 'Jan 2025 — Mar 2026',
         title: 'Backend / Full-Stack Developer',

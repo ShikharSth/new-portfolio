@@ -79,7 +79,7 @@ export default function Contact() {
                 </a>
               ))}
             </div>
-            <a href={LINKS.resume} download className={`${pill} mt-[22px]`}>
+            <a href={LINKS.resume} download="Shikhar-Shrestha-Resume.pdf" className={`${pill} mt-[22px]`}>
               Download résumé <span className={pillDot}><ArrowDown /></span>
             </a>
           </Reveal>

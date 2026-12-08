@@ -49,4 +49,5 @@ git reset --hard with-mountains                # drawn (vector) mountains
 git reset --hard photo-mountains               # real photo mountains, solid name
 git reset --hard outline-name                  # real photo mountains, outlined name
 git reset --hard bg-switcher                   # inverted outline + all 6 backgrounds with switcher
+git reset --hard vrit-resume                   # + new résumé and Vrit Technologies experience
 ```
