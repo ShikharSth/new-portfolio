@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { ROLES } from '../content'
 import { RM, clamp, fitText, onFrame, setVar } from '../lib/scroll'
+import Mountains from './Mountains'
 
 const NAME = 'SHIKHAR'.split('')
 
@@ -41,7 +42,8 @@ export default function Hero() {
     <section ref={section} aria-label="Introduction" className="relative -mb-[40vh] h-[210vh] max-md:h-[200vh]">
       <div ref={stage} className="stage sticky top-0 h-screen h-dvh overflow-hidden">
         <div className="sky" aria-hidden="true" />
-        <div className="stage-shade pointer-events-none absolute inset-0 z-1" aria-hidden="true" />
+        <div className="stage-shade pointer-events-none absolute inset-0" aria-hidden="true" />
+        <Mountains part="far" />
 
         <h1
           ref={wm}
@@ -54,6 +56,8 @@ export default function Hero() {
             </span>
           ))}
         </h1>
+
+        <Mountains part="near" />
 
         <div className="hero-fade absolute bottom-[clamp(36px,6vh,64px)] left-(--gut) z-4 max-w-[400px] max-md:right-(--gut) max-md:bottom-[110px] max-md:max-w-none">
           <div className="label pre-fade mb-[18px] flex items-center gap-2.5 before:h-px before:w-7 before:bg-bone/60" style={{ '--d': '.95s' } as CSSProperties}>
