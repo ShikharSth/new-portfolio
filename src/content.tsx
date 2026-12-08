@@ -182,10 +182,21 @@ export const VIDEOS = {
   eclipseRing: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261021_005636_b3cfb8b5-d8a7-4627-b543-4194e24ab5b7.mp4',
 }
 
-// hero mountains — CC BY-SA requires credit; the edited cut-outs in public/assets are shared under the same licence
-export const PHOTO_CREDIT = {
-  author: 'Bijay Chaurasia',
-  url: 'https://commons.wikimedia.org/wiki/File:Machhapuchhre_or_Fishtail_Mountain_6,993_m_(22,943_ft)-_IMG_5246.jpg',
-  license: 'CC BY-SA 4.0',
-  licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+// photo credits for the photo backgrounds — CC BY-SA requires credit; the edited versions in public/assets
+// are shared under the same licence
+export const PHOTO_CREDITS: Partial<Record<string, { title: string; author: string; url: string; license: string; licenseUrl: string }>> = {
+  mountains: {
+    title: 'Machhapuchhre',
+    author: 'Bijay Chaurasia',
+    url: 'https://commons.wikimedia.org/wiki/File:Machhapuchhre_or_Fishtail_Mountain_6,993_m_(22,943_ft)-_IMG_5246.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  city: {
+    title: 'View of Kathmandu from Singletree',
+    author: 'Sarojnepal786',
+    url: 'https://commons.wikimedia.org/wiki/File:View_of_Kathmandu_from_Singletree.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
 }

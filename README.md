@@ -16,22 +16,37 @@ npm run preview   # serve the build
 - `src/index.css` — Tailwind import, design tokens (`@theme`), and the scroll-animation CSS
 - `public/assets/` — photo, hero sky backdrop, résumé PDF
 
-## Hero mountains
+## Hero backgrounds (temporary switcher)
 
-The hero background is a real photo of Machhapuchhre (Fishtail), Annapurna, Nepal, cut into two layers and toned to the site's monochrome:
+There are six hero backgrounds to compare. Pick one with the pill under the nav, press **B** to cycle (Shift+B goes back), or open a link like `/?bg=globe`. Your choice is remembered.
 
-- `public/assets/machapuchare(-sm).webp`: the snow massif with the sky removed. It sits behind the name and drifts slowly.
-- `public/assets/valley(-sm).webp`: the foreground valley slopes, fading into ink. They climb over the name as you scroll.
+| id | What it is | File |
+| --- | --- | --- |
+| `mountains` | Real photo of Machhapuchhre, cut into two layers. The valley slopes climb over the name. | `src/components/bg/Mountains.tsx` |
+| `contours` | Moving topographic lines. The cursor raises a hill, and the highest lines glow ember. | `src/components/bg/Contours.tsx` |
+| `globe` | Dot-matrix Earth with Kathmandu pulsing. Scrolling dives in. | `src/components/bg/Globe.tsx` (+ `globeDots.ts`) |
+| `city` | Kathmandu valley at night. Scrolling pushes in and the lights turn to bokeh. | `src/components/bg/City.tsx` |
+| `flow` | Circuit traces with packets of light, which speed up on scroll. | `src/components/bg/Flow.tsx` |
+| `glow` | Near-black with one ember light that follows the cursor. | `src/components/bg/Glow.tsx` |
 
-`src/components/Mountains.tsx` sets how far each layer moves (`k`).
+Once you've chosen:
+1. Delete `<BgSwitcher />` from `src/App.tsx`.
+2. Change the default in `src/lib/bg.ts`.
+3. Optionally delete the other files in `src/components/bg/`.
 
-Photo by Bijay Chaurasia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Machhapuchhre_or_Fishtail_Mountain_6,993_m_(22,943_ft)-_IMG_5246.jpg). The cut-out, toned versions in this repo are shared under the same licence. Keep the footer credit if you keep the photo.
+### Photo credits
+- Machhapuchhre: Bijay Chaurasia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Machhapuchhre_or_Fishtail_Mountain_6,993_m_(22,943_ft)-_IMG_5246.jpg).
+- Kathmandu at night: Sarojnepal786, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:View_of_Kathmandu_from_Singletree.jpg).
+- Globe land data: Natural Earth (public domain).
 
-Checkpoints (git tags):
+The edited versions in `public/assets` are shared under the same licence. The footer shows the credit for whichever photo background is active.
+
+### Checkpoints (git tags)
 
 ```bash
 git reset --hard checkpoint-before-mountains   # no mountains
 git reset --hard with-mountains                # drawn (vector) mountains
 git reset --hard photo-mountains               # real photo mountains, solid name
 git reset --hard outline-name                  # real photo mountains, outlined name
+git reset --hard bg-switcher                   # inverted outline + all 6 backgrounds with switcher
 ```

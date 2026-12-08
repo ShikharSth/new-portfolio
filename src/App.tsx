@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import About from './components/About'
+import BgSwitcher from './components/BgSwitcher'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
@@ -31,6 +32,7 @@ export default function App() {
     <>
       <div className="grain" aria-hidden="true" />
       <Nav />
+      <BgSwitcher />
       <main id="top">
         <Hero />
         <About />

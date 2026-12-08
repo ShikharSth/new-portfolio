@@ -12,7 +12,8 @@ const LAYERS = {
 export default function Mountains({ part }: { part: 'far' | 'near' }) {
   const l = LAYERS[part]
   return (
-    <div className={`pointer-events-none absolute inset-0 ${part === 'far' ? 'z-1' : 'z-3'}`} aria-hidden="true">
+    <div className={`bg-in pointer-events-none absolute inset-0 ${part === 'far' ? 'z-1' : 'z-3'}`} aria-hidden="true">
+      {part === 'far' && <div className="sky" />}
       <div className="mtn" style={{ '--k': l.k, '--i': l.i } as CSSProperties}>
         <img
           className="ph"

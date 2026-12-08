@@ -5,6 +5,9 @@ export const RM = typeof window !== 'undefined' && window.matchMedia('(prefers-r
 
 export const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 
+/** Hero scroll progress (0 → 1), written by the Hero every frame, read by the background canvases. */
+export const hero = { p: 0 }
+
 type FrameCb = (vh: number) => void
 const callbacks = new Set<FrameCb>()
 

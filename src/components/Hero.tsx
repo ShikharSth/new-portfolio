@@ -1,8 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { ROLES } from '../content'
-import { RM, clamp, fitText, onFrame, setVar } from '../lib/scroll'
-import Mountains from './Mountains'
+import { useBg } from '../lib/bg'
+import { RM, clamp, fitText, hero, onFrame, setVar } from '../lib/scroll'
+import Background from './bg'
 
 const NAME = 'SHIKHAR'.split('')
 
@@ -11,6 +12,7 @@ export default function Hero() {
   const stage = useRef<HTMLDivElement>(null)
   const wm = useRef<HTMLHeadingElement>(null)
   const [role, setRole] = useState(0)
+  const bg = useBg()
 
   // name spans the viewport width
   useLayoutEffect(() => {
@@ -26,7 +28,8 @@ export default function Hero() {
     () =>
       onFrame((vh) => {
         const r = section.current!.getBoundingClientRect()
-        setVar(stage.current, '--p', RM ? 0 : clamp(-r.top / (r.height - vh)))
+        hero.p = RM ? 0 : clamp(-r.top / (r.height - vh))
+        setVar(stage.current, '--p', hero.p)
       }),
     [],
   )
@@ -40,15 +43,14 @@ export default function Hero() {
 
   return (
     <section ref={section} aria-label="Introduction" className="relative -mb-[40vh] h-[210vh] max-md:h-[200vh]">
-      <div ref={stage} className="stage sticky top-0 h-screen h-dvh overflow-hidden">
-        <div className="sky" aria-hidden="true" />
+      <div ref={stage} data-bg={bg} className="stage sticky top-0 h-screen h-dvh overflow-hidden bg-ink">
         <div className="stage-shade pointer-events-none absolute inset-0" aria-hidden="true" />
-        <Mountains part="far" />
+        <Background key={`${bg}-far`} id={bg} part="far" />
 
         <h1
           ref={wm}
           aria-label="Shikhar"
-          className="wm pre-wm pointer-events-none absolute inset-x-0 top-[42%] z-2 m-0 flex -translate-y-1/2 justify-center text-[18vw] text-[#efeee9] select-none max-md:top-[40%]"
+          className="wm pre-wm pointer-events-none absolute inset-x-0 top-(--wm-top) z-2 m-0 flex -translate-y-1/2 justify-center text-[18vw] text-[#efeee9] select-none"
         >
           {NAME.map((c, i) => (
             <span key={i} className="ch" style={{ '--i': i } as CSSProperties}>
@@ -57,7 +59,7 @@ export default function Hero() {
           ))}
         </h1>
 
-        <Mountains part="near" />
+        <Background key={`${bg}-near`} id={bg} part="near" />
         {/* keeps the small copy at the bottom readable over the slopes */}
         <div className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 z-3 h-[42%] bg-linear-to-t from-ink/75 via-ink/30 to-transparent" aria-hidden="true" />
 

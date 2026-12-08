@@ -81,11 +81,15 @@
 
 /* ───────── HERO: pinned stage driven by --p (0 → 1) ───────── */
 @layer components {
-  .stage { --p: 0; }
+  .stage { --p: 0; --wm-top: 42%; }
+  @media (max-width: 767px) { .stage { --wm-top: 40%; } }
+  /* mountains: sit the name a little lower so the right-hand slope cuts cleanly across the R */
+  @media (min-width: 768px) { .stage[data-bg="mountains"] { --wm-top: 47%; } }
   .sky {
     position: absolute; inset: -6%;
     background: #3a3a38 url(/assets/sky-blur.webp) center 30% / cover no-repeat;
     transform: scale(calc(1.04 + var(--p) * .12)); opacity: calc(1 - var(--p) * .55);
+    filter: brightness(.6);  /* darker sky: the snow pops and the inverted outline reads light against it */
   }
   .stage-shade {
     background:
@@ -107,10 +111,11 @@
   /* hero name: outline only, no fill */
   .wm .ch > span {
     background: none; color: transparent;
-    -webkit-text-stroke: clamp(1.5px, .16vw, 2.4px) rgb(246 245 240);
+    -webkit-text-stroke: clamp(1.8px, .19vw, 2.8px) rgb(246 245 240);
   }
-  /* soft dark halo hugging the strokes so they survive the bright snow (one filter on the whole word) */
-  .wm { filter: drop-shadow(0 0 1px rgb(0 0 0 / .45)) drop-shadow(0 2px 10px rgb(0 0 0 / .35)); }
+  /* inverted outline: the stroke shows the opposite of what's behind it (dark on snow, light on sky) */
+  .wm { mix-blend-mode: difference; }
+  .stage[data-bg="glow"] .wm { mix-blend-mode: normal; }  /* difference turns white→cyan over the ember glow */
   .veil { opacity: calc((var(--p) - .55) * 2.3); }
   .hero-fade { opacity: calc(1 - var(--p) * 3.2); transform: translateY(calc(var(--p) * -40px)); }
 
@@ -140,11 +145,23 @@
   .js .ph { transform: translateY(7%); opacity: 0; }
   .loaded .ph { animation: mtn-in 2s var(--ease-out-expo) both; animation-delay: calc(var(--i) * .14s); }
 
+  /* every hero background fades in on load, and again whenever the switcher swaps it */
+  .js .bg-in { opacity: 0; }
+  .loaded .bg-in { animation: bg-in 1.4s var(--ease-std) both; }
+
+  /* Kathmandu: slow drift, push in on scroll, lights melt into bokeh */
+  .city-drift { animation: city-drift 40s ease-in-out infinite alternate; }
+  .city-img {
+    position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 45%;
+    transform: scale(calc(1.02 + var(--p) * .3)); transform-origin: 50% 60%;
+  }
+  .city-blur { opacity: clamp(0, calc(var(--p) * 2.4 - .15), 1); }
+
   /* rotating word slot */
   .slot.swap { animation: slot .9s var(--ease-out-expo); }
 
   /* entrance (runs once when html gets .loaded) */
-  .js .pre-wm .ch > span { clip-path: inset(0 0 100% 0); transform: translateY(40%); }
+  .js .pre-wm .ch > span { clip-path: inset(0 -40% 100% -40%); transform: translateY(40%); }
   .js .pre-fade { opacity: 0; }
   .loaded .pre-wm .ch > span { animation: rise 1.25s var(--ease-out-expo) both; animation-delay: calc(.15s + var(--i) * .06s); }
   .loaded .pre-fade { animation: fadeup .9s var(--ease-out-expo) both; animation-delay: var(--d, .9s); }
@@ -214,9 +231,11 @@
 }
 
 /* ───────── keyframes ───────── */
-@keyframes rise { to { clip-path: inset(0 0 -10% 0); transform: none; } }
+@keyframes rise { to { clip-path: inset(-10% -40% -10% -40%); transform: none; } }
 @keyframes fadeup { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes slot { 0% { opacity: 0; filter: blur(8px); transform: translateY(.35em); } 100% { opacity: 1; filter: none; transform: none; } }
+@keyframes bg-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes city-drift { from { translate: -1.5% 0; scale: 1.04; } to { translate: 1.5% -1%; scale: 1.08; } }
 @keyframes mtn-in { to { transform: none; opacity: 1; } }
 @keyframes mist-drift { from { translate: -6% 0; } to { translate: 6% 0; } }
 @keyframes drip { to { top: 100%; } }
@@ -229,4 +248,5 @@
   .js .pre-wm .ch > span { clip-path: none; transform: none; }
   .js .pre-fade { opacity: 1; }
   .js .ph { opacity: 1; transform: none; }
+  .js .bg-in { opacity: 1; }
 }
