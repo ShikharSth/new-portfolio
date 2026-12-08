@@ -2,3 +2,6 @@ node_modules
 dist
 *.tsbuildinfo
 .DS_Store
+
+# private design notes (other options + checkpoints)
+OPTIONS_AND_CHECKPOINTS.md

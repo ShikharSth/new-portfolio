@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import About from './components/About'
-import BgSwitcher from './components/BgSwitcher'
+// import BgSwitcher from './components/BgSwitcher' // hero background switcher, off for now (see OPTIONS_AND_CHECKPOINTS.md)
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
@@ -32,7 +32,7 @@ export default function App() {
     <>
       <div className="grain" aria-hidden="true" />
       <Nav />
-      <BgSwitcher />
+      {/* <BgSwitcher /> */}
       <main id="top">
         <Hero />
         <About />

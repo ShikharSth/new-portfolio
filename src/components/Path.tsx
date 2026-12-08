@@ -2,7 +2,7 @@ import { Fragment, useEffect, useRef, useState } from 'react'
 import { TIMELINE } from '../content'
 import { pathViz } from '../lib/bg'
 import { RM, clamp, onFrame, setVar } from '../lib/scroll'
-import { PathSwitcher, PathVisual } from './timeline'
+import { /* PathSwitcher, */ PathVisual } from './timeline' // timeline switcher, off for now (see OPTIONS_AND_CHECKPOINTS.md)
 import { LAST, pathProgress } from './timeline/progress'
 import { useInView } from '../lib/hooks'
 import Reveal from './Reveal'
@@ -85,7 +85,7 @@ export default function Path() {
 
         <div className="grid grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] items-start gap-[clamp(32px,6vw,110px)] max-md:grid-cols-1">
           <div className="sticky top-[88px] max-md:relative max-md:top-0 max-md:max-w-[520px]">
-            <PathSwitcher />
+            {/* <PathSwitcher /> */}
             <figure
               ref={photo}
               data-viz={viz}

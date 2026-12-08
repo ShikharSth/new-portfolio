@@ -1,6 +1,11 @@
 import { createChoice } from './choice'
 
-// Which hero background is showing. Temporary: lets you compare options with the switcher.
+// The on-page switchers are commented out (App.tsx, Path.tsx). While they're off, a choice remembered
+// in this browser from earlier testing is ignored, so everyone sees the defaults below.
+// ?bg=<id> and ?path=<id> in the URL still work for a quick preview. Set to true when you turn the switchers back on.
+export const SWITCHERS_ON = false
+
+// Which hero background is showing. Chosen: globe.
 export const BGS = [
   { id: 'mountains', label: 'Mountains' },
   { id: 'contours', label: 'Contours' },
@@ -12,11 +17,11 @@ export const BGS = [
 
 export type BgId = (typeof BGS)[number]['id']
 
-const bgChoice = createChoice<BgId>('bg', BGS, 'mountains')
+const bgChoice = createChoice<BgId>('bg', BGS, 'globe', SWITCHERS_ON)
 export const setBg = bgChoice.set
 export const useBg = bgChoice.use
 
-// What sits beside the Experience & Education timeline. Temporary, same idea.
+// What sits beside the Experience & Education timeline. Chosen: git log.
 export const PATH_VIZ = [
   { id: 'photo', label: 'Photo' },
   { id: 'climb', label: 'Climb' },
@@ -28,4 +33,4 @@ export const PATH_VIZ = [
 
 export type PathVizId = (typeof PATH_VIZ)[number]['id']
 
-export const pathViz = createChoice<PathVizId>('path', PATH_VIZ, 'photo')
+export const pathViz = createChoice<PathVizId>('path', PATH_VIZ, 'gitlog', SWITCHERS_ON)
