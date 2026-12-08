@@ -104,7 +104,13 @@
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
   /* hero name stays solid so the ranges behind it don't show through */
-  .wm .ch > span { background-image: linear-gradient(180deg, #ffffff 0%, #ecebe6 55%, #cfcdc6 100%); }
+  /* hero name: outline only, no fill */
+  .wm .ch > span {
+    background: none; color: transparent;
+    -webkit-text-stroke: clamp(1.5px, .16vw, 2.4px) rgb(246 245 240);
+  }
+  /* soft dark halo hugging the strokes so they survive the bright snow (one filter on the whole word) */
+  .wm { filter: drop-shadow(0 0 1px rgb(0 0 0 / .45)) drop-shadow(0 2px 10px rgb(0 0 0 / .35)); }
   .veil { opacity: calc((var(--p) - .55) * 2.3); }
   .hero-fade { opacity: calc(1 - var(--p) * 3.2); transform: translateY(calc(var(--p) * -40px)); }
 

@@ -32,5 +32,6 @@ Checkpoints (git tags):
 ```bash
 git reset --hard checkpoint-before-mountains   # no mountains
 git reset --hard with-mountains                # drawn (vector) mountains
-git reset --hard photo-mountains               # real photo mountains
+git reset --hard photo-mountains               # real photo mountains, solid name
+git reset --hard outline-name                  # real photo mountains, outlined name
 ```
