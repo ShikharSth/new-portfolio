@@ -5,7 +5,7 @@ import { createChoice } from './choice'
 // ?bg=<id> and ?path=<id> in the URL still work for a quick preview. Set to true when you turn the switchers back on.
 export const SWITCHERS_ON = false
 
-// Which hero background is showing. Chosen: globe.
+// Which hero background is showing. Chosen: silver lines.
 export const BGS = [
   { id: 'mountains', label: 'Mountains' },
   { id: 'contours', label: 'Contours' },
@@ -13,11 +13,13 @@ export const BGS = [
   { id: 'city', label: 'Kathmandu' },
   { id: 'flow', label: 'Data flow' },
   { id: 'glow', label: 'Glow' },
+  { id: 'fluted', label: 'Fluted glow' },
+  { id: 'lines', label: 'Silver lines' },
 ] as const
 
 export type BgId = (typeof BGS)[number]['id']
 
-const bgChoice = createChoice<BgId>('bg', BGS, 'globe', SWITCHERS_ON)
+const bgChoice = createChoice<BgId>('bg', BGS, 'lines', SWITCHERS_ON)
 export const setBg = bgChoice.set
 export const useBg = bgChoice.use
 

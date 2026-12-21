@@ -2,8 +2,10 @@ import type { BgId } from '../../lib/bg'
 import City from './City'
 import Contours from './Contours'
 import Flow from './Flow'
+import FlutedGlow from './FlutedGlow'
 import Globe from './Globe'
 import Glow from './Glow'
+import Lines from './Lines'
 import Mountains from './Mountains'
 
 /** Hero background. `far` sits behind the name; `near` (mountains only) climbs in front of it. */
@@ -21,5 +23,9 @@ export default function Background({ id, part }: { id: BgId; part: 'far' | 'near
       return <Flow />
     case 'glow':
       return <Glow />
+    case 'fluted':
+      return <FlutedGlow />
+    case 'lines':
+      return <Lines />
   }
 }

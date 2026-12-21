@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import About from './components/About'
 // import BgSwitcher from './components/BgSwitcher' // hero background switcher, off for now (see OPTIONS_AND_CHECKPOINTS.md)
 import Contact from './components/Contact'
+import CursorGlow from './components/CursorGlow'
 import Footer from './components/Footer'
 import Hero from './components/Hero'
 import Nav from './components/Nav'
@@ -31,6 +32,7 @@ export default function App() {
   return (
     <>
       <div className="grain" aria-hidden="true" />
+      <CursorGlow />
       <Nav />
       {/* <BgSwitcher /> */}
       <main id="top">

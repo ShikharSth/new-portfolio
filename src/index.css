@@ -115,7 +115,8 @@
   }
   /* inverted outline: the stroke shows the opposite of what's behind it (dark on snow, light on sky) */
   .wm { mix-blend-mode: difference; }
-  .stage[data-bg="glow"] .wm { mix-blend-mode: normal; }  /* difference turns white→cyan over the ember glow */
+  .stage[data-bg="glow"] .wm, .stage[data-bg="fluted"] .wm { mix-blend-mode: normal; }
+  .stage[data-bg="lines"]:has([data-light="ember"]) .wm { mix-blend-mode: normal; }  /* same for the orange cursor light */  /* difference turns white→cyan over the ember glow */
   .veil { opacity: calc((var(--p) - .55) * 2.3); }
   .hero-fade { opacity: calc(1 - var(--p) * 3.2); transform: translateY(calc(var(--p) * -40px)); }
 

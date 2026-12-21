@@ -17,7 +17,8 @@ npm run preview   # serve the build
 - `public/assets/` — photo, hero sky backdrop, résumé PDF
 
 ## Design
-- Hero background: a dot-matrix globe with Kathmandu pulsing (`src/components/bg/Globe.tsx`).
+- Hero background: a metallic ring texture with an ember light that follows the cursor (`src/components/bg/Lines.tsx`, image in `public/assets/lines.jpg`).
+- Cursor light: a soft ember glow follows the mouse across the whole site, on mouse devices only (`src/components/CursorGlow.tsx`).
 - Experience & Education: the career shown as `git log`, following the entry you're reading (`src/components/timeline/GitLog.tsx`).
 - Other backgrounds and timeline visuals are kept in `src/components/bg/` and `src/components/timeline/`. The defaults are set in `src/lib/bg.ts`.
 
